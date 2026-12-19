@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Бесплатный практикум по электронике на русском. Виртуальный мультиметр, поиск обрыва, диагностика питания видеокарт, план обучения и видео.">
+<title>Диагностика плат — практикум по электронике и видеокартам</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173430;background:#f5f5ef;font:16px/1.5 "Segoe UI",Arial,sans-serif;--green:#006b58;--light:#dff1e7;--dark:#102f2d;--line:#d5dfd8;--muted:#526762;--mono:Consolas,"Courier New",monospace}
+button,a{font:inherit;touch-action:manipulation}button{border:none;background:none;cursor:pointer;color:inherit;line-height:1.35}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d18016;outline-offset:3px}button:disabled{cursor:default}a{color:var(--green);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#883f0c}h1,h2,h3,p{margin:0;line-height:1.25}p{line-height:1.48}h1{font-size:clamp(26px,2.4vw,36px);letter-spacing:-1.1px}h2{font-size:21px;letter-spacing:-.4px}h3{font-size:17px}header{background:var(--dark);color:white}header>div,main,footer{margin:auto;width:min(1176px,94%)}header>div,.brand,nav,.line,.split,.switch,.title,.status{display:flex;align-items:center;gap:12px}.split,.title,.line{justify-content:space-between}header>div{justify-content:space-between;min-height:71px}.brand{font-size:19px;font-weight:650;letter-spacing:-.5px}.brand svg{width:33px;color:#b3ed98}nav{gap:4px}nav button{color:#d6e3dd;font-weight:500;padding:9px 14px;font-size:15px;border-radius:7px}nav button:hover{background:#22433c}nav button[aria-pressed=true]{background:#d6efbc;color:#173930}.status{font-size:13px;color:#e2eee7;white-space:nowrap}progress{width:80px;height:6px;border:0;border-radius:20px;overflow:hidden;background:#43665e;accent-color:#c0f197}progress::-webkit-progress-bar{background:#41675c}progress::-webkit-progress-value{background:#c0f197}main{margin-top:24px}.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:22px}.steps button{border:1px solid var(--line);border-radius:9px;text-align:left;display:flex;align-items:center;padding:11px 9px;gap:9px;background:#fffefa;font-size:14px;font-weight:600}.steps button:hover,.pick:hover,.row:hover{border-color:var(--green);background:#ecf6ee}.steps i,.tag{font:600 13px var(--mono);color:var(--green)}.steps button[aria-current=step]{border-color:var(--green);color:var(--green);background:#dbefe3;box-shadow:inset 0 -2px var(--green)}.grid{display:grid;grid-template-columns:1.17fr 1fr;gap:22px;align-items:start}.card{background:#fffefa;border:1px solid var(--line);border-radius:15px;overflow:hidden}.panel{padding:23px 24px}.tag{letter-spacing:1.1px;text-transform:uppercase;display:block}.tag+h1,.tag+h2{margin-top:9px}.desc{color:#364f4a;font-size:16px;margin:12px 0 16px}.meter{background:#112f2c;color:#def7e7;padding:13px 19px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #487068}.reading{font:600 27px var(--mono);color:#cbf4a6;letter-spacing:-1px}.meter small{display:block;font-size:12px;color:#bed8ce}.switch{gap:4px;background:#0b2221;border-radius:9px;padding:4px}.switch button{min-width:56px;border-radius:6px;color:#e0eee8;font-size:16px;padding:7px 12px}.switch button[aria-pressed=true]{background:#dcf3bb;color:#173631}.pcb{background:#123937}.pcb svg{width:100%;display:block;font-family:var(--mono);user-select:none}.pad{cursor:pointer}.pad:hover .ring,.pad:focus .ring{stroke:white;stroke-width:4}.pad:focus{outline:none}.below{padding:13px 18px 15px}.line{gap:6px;flex-wrap:wrap}.state{font-size:13px;font-weight:650;color:var(--green)}.state.on{color:#92500e}.mini,.caption,footer{font-size:13px;color:var(--muted);line-height:1.45}.caption{margin:6px 0 9px}.rule{background:#eaf1eb;color:#24473e;padding:11px 13px;border-radius:8px;margin-bottom:15px;font-size:14px;line-height:1.44}.data{display:grid;grid-template-columns:1.7fr 1fr 1fr;align-items:center;text-align:left;gap:5px;width:100%;padding:7px 5px;border:1px solid transparent;border-top-color:#e0e6e1;font-size:14px}.data span:nth-child(n+2){font-family:var(--mono);text-align:right}.data.head,.data.head span{font:12px "Segoe UI",Arial,sans-serif;color:var(--muted);border:0}.data span:last-child{color:#075b4b;font-weight:650}.row.sel{background:#e4f3e8;border-radius:5px}.question{font-size:18px;margin:9px 0 12px}.pick{display:flex;align-items:center;gap:12px;padding:11px 12px;width:100%;font-size:15px;border-radius:9px;border:1px solid var(--line);text-align:left;margin:7px 0;background:#fff}.pick b{font:600 13px var(--mono);color:#487269}.pick:disabled{opacity:.65}.pick.good,.pick.wrong{opacity:1}.good{background:#e0f4e7;border-color:#75b794;color:#07523f}.wrong{background:#fff0dc;border-color:#e4b480;color:#7e370c}.msg{padding:11px 12px;margin:11px 0;border-radius:8px;font-size:14px;line-height:1.42}.msg:empty{display:none}.soft{background:#f2f2e9;color:#495f57}.actions{margin-top:15px;flex-wrap:wrap}.link{color:#386258;text-decoration:underline;text-underline-offset:3px;padding:6px 1px;font-size:14px}.primary{border-radius:8px;background:var(--green);color:white;padding:11px 15px;font-weight:600;font-size:14px}.primary:hover{background:#0a5045}.count{font-size:13px;color:var(--muted)}[hidden]{display:none!important}.logs{padding:19px}.logtitle{background:var(--dark);color:#c9f2af;padding:16px 19px;font-weight:600}.logs table{border-collapse:collapse;width:100%;font-size:14px}.logs th,.logs td{border-bottom:1px solid var(--line);padding:9px 3px;text-align:right}.logs th:first-child,.logs td:first-child{text-align:left}.logs tr.sel{background:#e0f4e7}.bars{margin:16px 0}.bar{height:11px;background:#d6e7e1;border-radius:3px;overflow:hidden;margin:5px 0 9px}.bar i{display:block;height:100%;background:var(--green)}
+</style>
+<style>
+.notes{max-width:1000px;margin:auto}.notes>p{max-width:830px;margin:9px 0 20px;color:var(--muted)}.weeks{display:grid;grid-template-columns:1fr 1fr;gap:13px}.week{padding:21px}.week p{margin-top:9px;font-size:15px}.week .try{display:block;color:var(--green);font-weight:600;font-size:14px;margin-top:12px;padding:4px 0;text-align:left}.week .try:hover{text-decoration:underline}.safety{border-left:3px solid #c37c2e;padding:10px 16px;background:#fff8e9;margin:20px 0;font-size:15px}.catalog{margin-bottom:21px}.catalog h2{padding:18px 21px;background:#e8f0e8}.resource{display:grid;grid-template-columns:1fr 1.25fr;gap:15px;align-items:center;padding:14px 21px;border-top:1px solid var(--line);font-size:15px}.resource span{color:#405650}.resource a:after{content:" ↗";font-weight:400}.note{color:var(--muted);font-size:14px;margin-top:11px}.notes h3{margin:24px 0 10px}footer{border-top:1px solid var(--line);margin-top:22px;padding:14px 0 24px}footer button{margin-left:5px}.noprint{display:inline-flex}
+@media(max-width:960px){.steps{grid-template-columns:repeat(3,1fr)}.grid{gap:14px;grid-template-columns:1.08fr 1fr}.panel{padding:18px}.status progress{display:none}.brand{font-size:17px}nav button{padding:8px}.data{font-size:13px}.meter{padding:11px 12px}.reading{font-size:23px}.switch button{min-width:46px}}
+@media(max-width:760px){header>div{flex-wrap:wrap;padding:13px 0 11px;gap:8px}nav{order:3;flex:1 0 100%;justify-content:space-between}nav button{flex:1;font-size:14px;padding:9px 5px;white-space:nowrap}.grid,.weeks,.resource{grid-template-columns:1fr}.steps{gap:4px;margin-bottom:13px}.steps button{font-size:12px;gap:5px;padding:8px 5px;letter-spacing:-.25px}.steps i{font-size:11px}main{margin-top:14px}.grid{display:flex;flex-direction:column;align-items:stretch;gap:11px}.panel{display:contents}.intro{order:-1}.grid .card:not(.panel){width:100%}.quiz{background:#fffefa;padding:14px;border-radius:12px;border:1px solid var(--line)}.intro .tag{display:none}.intro .desc{margin:6px 0 0;font-size:14px}.intro h1{font-size:24px;margin:0}.resource{gap:4px}.status{font-size:12px}.reading{font-size:21px}.below{padding:11px 13px}.mini,.caption{font-size:12px}.logs{padding:12px}.logs table{font-size:12px}.question{font-size:17px}.logs th,.logs td{padding:8px 3px}.week{padding:16px}.data{grid-template-columns:1.5fr 1fr 1fr}}
+@media(max-width:390px){.steps button{display:block;text-align:center}.steps i{display:block}.data{font-size:12px}.line .mini{font-size:11px}.logs th,.logs td{padding:8px 2px}nav button{font-size:13px}.brand{font-size:16px;gap:6px}}
+</style></head>
+<body>
+<header><div><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 9h11l8 9h11M3 27h11l4-4M22 9h11"/><g fill="#102f2d"><circle cx="4" cy="9" r="3"/><circle cx="4" cy="27" r="3"/><circle cx="32" cy="18" r="3"/><circle cx="32" cy="9" r="3"/></g></svg>Диагностика плат</div>
+<nav aria-label="Разделы"><button data-tab="lab">Практикум</button><button data-tab="plan">План на 6 недель</button><button data-tab="links">Материалы</button></nav><div class="status"><span id="total"></span><progress id="bar" value="0" max="6" aria-label="Решено"></progress></div></div></header>
+<main>
+<section id="lab"><div class="steps" id="steps" aria-label="Задачи"></div><div class="grid">
+<div id="bench" class="card"></div><article class="card panel"><div class="intro"><div class="tag" id="topic"></div><h1 id="title"></h1><p id="desc" class="desc"></p></div>
+<div class="quiz"><p id="rule" class="rule"></p><h2 class="question" id="question"></h2><div id="answers"></div><div id="comment" class="msg" role="status"></div><div class="actions split"><button class="link" id="again">Повторить задачу</button><span id="count" class="count"></span><button class="primary" id="next" hidden>Далее →</button></div></div></article></div>
+<p class="note">Задачи используют условные показания и упрощённые схемы. Значения подходят только для этих примеров. На настоящей видеокарте проверяй ревизию платы и документацию.</p>
+</section>
+<section id="plan" class="notes" hidden><h1>От первого замера до видеокарты</h1>
+<p>Ориентир на неделю — три занятия по 30–45 минут. Сначала предскажи результат, затем измерь и объясни расхождение. Если всё получается, переходи дальше в своём темпе.</p>
+<div class="rule"><b>Первое занятие · 60 минут</b><p>15 минут на <a href="https://gaw.ru/learn/electronics-basics/voltage-current-resistance/" target="_blank" rel="noopener noreferrer">урок о токе</a>, 15 минут на <a href="https://experimenters.app/ru/labs/ohms-law/" target="_blank" rel="noopener noreferrer">закон Ома</a>, 20 минут на <a href="https://dipol.school/trenazhery/multimetr" target="_blank" rel="noopener noreferrer">мультиметр</a> и 10 минут на <button class="link" data-id="0">первые две задачи</button>.</p></div>
+<div id="weeks" class="weeks"></div>
+<h3>После первых шести недель</h3>
+<p>Ниже — ориентировочные сроки для регулярной практики. Этапы могут пересекаться. Переходи дальше, когда можешь объяснить выводы по замерам и повторить результат.</p>
+<ol><li>Основы электричества — 1 неделя.</li><li>Мультиметр и поиск обрывов — 1 неделя.</li><li>Резисторы, диоды, конденсаторы и транзисторы — 2 недели.</li><li>Выводная и поверхностная пайка — 2–4 недели.</li><li>Чтение принципиальных схем и работа с BoardView, картой расположения компонентов платы, — 2–4 недели.</li><li>Диагностика питания видеокарт — 1–2 месяца.</li><li>Ремонт отдельных узлов и замена компонентов — 2–4 месяца.</li><li>Замена видеопамяти и освоение BGA-пайки — 3–6 месяцев или дольше.</li></ol>
+<h3>Сложность ремонта и модернизации</h3>
+<p>Условная шкала от 1 до 10 для самостоятельного обучения. У конкретной модели сложность зависит от конструкции платы, документации и наличия инструментов.</p>
+<ul><li>2/10 — андервольтинг.</li><li>3/10 — программный разгон и обслуживание охлаждения.</li><li>5/10 — модернизация системы охлаждения.</li><li>6/10 — замена силовых транзисторов.</li><li>7/10 — ремонт фаз питания.</li><li>8/10 — восстановление дорожек.</li><li>9/10 — увеличение объёма видеопамяти.</li><li>10/10 — замена графического процессора.</li></ul>
+<p>В разделе «Материалы» есть пример переделки RTX 3070 с 8 до 16 ГБ. Совместимость чипов, разводку платы и конфигурацию памяти нужно проверять отдельно для каждой модели.</p>
+<div class="safety"><b>Перед работой на столе.</b> Начни с макета на батарейках и учебной платы. Сопротивление и целостность цепи проверяй только после полного отключения питания и проверки отсутствия остаточного напряжения. Не вскрывай сетевые блоки питания. Не используй для тренировки рабочий ноутбук. Для пайки нужны защитные очки, вытяжка у места пайки и подставка под паяльник.</div>
+<h3>Как записывать замеры</h3><p>Модель и ревизия платы · симптом · питание включено или отключено · режим прибора · точки чёрного и красного щупов · ожидание · показание · следующий тест. Если результатов недостаточно для вывода, укажи, что ещё надо проверить.</p>
+<p class="note">Для измерений на плате под питанием и работы с лабораторным блоком питания сначала найди наставника. Прогрев чипа ради временного запуска маскирует дефект. Для замены видеопамяти позже понадобится отдельное обучение пайке BGA — микросхем с контактами под корпусом.</p>
+</section>
+<section id="links" class="notes" hidden><h1>Материалы для самостоятельной работы</h1><p>Начни с первого урока GAW и лабораторной по закону Ома. Практикум работает без интернета, внешние материалы открываются в новой вкладке и требуют подключения.</p><div id="catalog"></div></section>
+<noscript>Для работы с заданиями открой файл в браузере с включённым JavaScript.</noscript></main>
+<footer><span id="save"></span> <button class="link" data-tab="plan">Правила работы и план занятий</button></footer>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const cases=[
+
+{name:'Делитель',title:'Сколько тока в цепи?',topic:'Основы • Закон Ома',desc:'Два резистора по 1 кОм соединены последовательно. Измерь напряжение в точках A, B и C. Чёрный щуп уже на общем проводе GND.',rule:'Разность показаний A и B даёт напряжение на R1. Раздели его на сопротивление R1. При делении вольт на килоомы получишь миллиамперы.',kind:'strip',mode:'V',rows:[['A','Вход','5,00 В','5,00 В'],['B','Между R1 и R2','?','2,50 В'],['C','Общий провод','0,00 В','0,00 В']],ask:'Какой ток проходит через R1?',answers:['5 мА','2,5 мА','1,25 мА'],right:1,why:['Для 5 мА все 5 В должны были бы падать на одном резисторе в 1 кОм. Сравни точки A и B.','На R1 падает 5 − 2,5 = 2,5 В. Ток равен 2,5 В / 1 кОм = 2,5 мА. Такой же ток идёт через R2, ведь у цепи нет ответвлений.','Если берёшь напряжение на одном резисторе, дели его на сопротивление только этого резистора.']},
+{name:'Обрыв',title:'Где пропало питание?',topic:'Поиск неисправности • Обрыв',desc:'Устройство не включается. Между входом и общим проводом последовательно стоят предохранитель F1, разъём J1 и нагрузка R3. В одном из трёх элементов обрыв.',rule:'При обрыве ток не идёт. До обрыва прибор покажет напряжение источника. Участок после обрыва соединён с общим проводом через исправную часть цепи.',kind:'strip',mode:'V',rows:[['A','Вход','5,00 В','5,00 В'],['B','После F1','5,00 В','5,00 В'],['C','После J1','5,00 В','0,00 В']],ask:'На каком участке нарушен контакт?',answers:['В предохранителе F1','В нагрузке R3','В разъёме J1'],right:2,why:['Если бы F1 был оборван, напряжения не было бы уже в точке B.','При обрыве одной лишь нагрузки на точке C оставались бы 5 В.','До разъёма есть 5 В, после него 0 В. Значит, в условиях задачи обрыв находится между B и C. На реальной плате сначала обесточь устройство, а затем проверь целостность этого участка.']},
+{name:'Ядро GPU',title:'Почему пищит мультиметр?',topic:'Видеокарта • Сопротивление',desc:'Плата отключена, остаточного напряжения нет. Прибор пищит на линии питания графического процессора. Выбери Ω и сравни четыре точки с исправной картой той же ревизии.',rule:'Сами щупы при замыкании показывают 0,2 Ом. В обеих колонках указаны показания с учётом щупов. Для питания ядра очень низкое сопротивление бывает штатным.',kind:'gpu',mode:'R',rows:[['A','Вход 12 В','18,5 кОм','18,7 кОм'],['B','Линия 5 В','1,20 кОм','1,21 кОм'],['D','Ядро GPU','0,3 Ом','0,3 Ом'],['E','Память','48 Ом','49 Ом']],ask:'Какой вывод подтверждают замеры?',answers:['Показания близки к образцу. Писк не доказывает замыкание','Графический процессор точно пробит','Карта полностью исправна'],right:0,why:['На линии ядра показание такое же, как у исправной карты. Сопротивление проводов и контактов заметно влияет на малые значения. Остальные неисправности эти измерения не исключают.','На исправной карте сопротивление такое же. Звуковой сигнал означает, что сопротивление ниже порога прибора.','Измерения сопротивления не проверяют запуск преобразователей, обмен данными и работу под нагрузкой.']},
+{name:'Вход 12 В',title:'Сработала защита',topic:'Видеокарта • Входное питание',desc:'После попытки запуска компьютер отключился. Видеокарта снята, питание отключено, конденсаторы разряжены. Измерь сопротивления относительно GND и сравни их с исправным образцом.',rule:'Замкнутые щупы показывают 0,2 Ом. Сравнивай каждую точку с той же точкой исправной платы. Напряжение в названии линии — её обозначение.',kind:'gpu',mode:'R',rows:[['A','Вход 12 В','18,5 кОм','0,2 Ом'],['B','Линия 5 В','1,20 кОм','1,19 кОм'],['D','Ядро GPU','0,3 Ом','0,3 Ом'],['E','Память','48 Ом','48 Ом']],ask:'Что делать следующим шагом?',answers:['Менять чипы памяти','Оставить питание отключённым и проверить вход 12 В на замыкание','Повторно включить карту в основном ПК'],right:1,why:['На цепи памяти показания совпадают. Ищи максимальное расхождение с образцом.','На входе 12 В прибор показывает столько же, сколько на замкнутых щупах. Подозрение на короткое замыкание сильное, но конкретный компонент ещё не установлен. Повторное включение опасно для платы.','При подозрении на замыкание повторное включение может увеличить повреждения. Сравни сопротивление на входе с образцом.']},
+{name:'Запуск',title:'Ядро осталось без питания',topic:'Видеокарта • Управление VRM',desc:'Виртуальный стенд уже прошёл проверку на короткое замыкание. Посмотри напряжения на входе, вспомогательной линии, выводе EN и выходе питания ядра.',rule:'VRM — узел питания. В этой учебной схеме EN разрешает его запуск при высоком уровне 3,3 В. При 0 В на EN выход отключён. Значения и порядок запуска у разных плат различаются.',kind:'gpu',mode:'V',rows:[['A','Вход 12 В','12,0 В','12,0 В'],['B','Линия 5 В','5,0 В','5,0 В'],['C','Запуск EN','3,3 В','0,0 В'],['D','Ядро GPU','0,85 В','0,0 В']],ask:'Что проверить до замены силовых деталей?',answers:['Сразу заменить все силовые транзисторы','Перепаять память','Выяснить, почему на EN нет разрешения запуска'],right:2,why:['Даже исправный преобразователь в этой схеме не запустится при низком EN.','Замеры не показывают неисправность микросхем памяти. Посмотри на вход разрешения.','Входное и вспомогательное питание есть. Сигнала запуска нет, поэтому ноль на выходе ожидаем. Проверь по схеме, кто формирует EN и какие условия для этого нужны. Принудительно подавать сигнал на EN нельзя.']},
+{name:'Настройка',title:'Какой профиль оставить?',topic:'Улучшение • Эффективность',desc:'На одной видеокарте сравнили три профиля в одинаковой сцене после прогрева. В журнале приведены условные результаты. Андервольтинг снижает напряжение для выбранной частоты.',rule:'Требования к профилю — без сбоев, средний FPS не ниже 98% от штатного и наименьшее потребление среди подходящих вариантов.',kind:'log',ask:'Что выбрать для дальнейшей проверки?',answers:['Профиль A','Профиль Б','Только штатный профиль'],right:0,why:['Профиль A потерял 1% среднего FPS и сэкономил 24 Вт, или 15%. Температура ниже на 7 °C. Проверь стабильность в других сценах и приложениях, прежде чем сохранять настройку.','Потребление ниже, но есть сбой и потеря более 2% FPS. Такой профиль не прошёл проверку.','Штатная настройка годится как база сравнения. Есть вариант, который удовлетворяет требованиям и расходует меньше энергии.']}
+];
+
+let idx=0,mode='V',seen=new Set(),chosen='',completed=false,storage=true,done=new Set();
+const key='gpu-practice-ru:1';
+try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(x=>Number.isInteger(x)&&x>=0&&x<cases.length))}catch(e){storage=false}
+function progress(){
+ by('bar').value=done.size;by('total').textContent='Решено '+done.size+' из 6';
+ by('steps').innerHTML=cases.map((c,i)=>'<button data-id="'+i+'" aria-current="'+(i===idx?'step':'false')+'"><i>'+(done.has(i)?'✓':'0'+(i+1))+'</i>'+c.name+'</button>').join('');
+ by('save').textContent=storage?'Решённые задачи отмечаются в этом браузере.':'Сохранение в браузере недоступно. Отметки действуют до закрытия страницы.';
+}
+function page(tab){
+ if(location.protocol==='https:' || location.protocol==='http:'){
+  const dest='#'+(tab==='lab'?'task-'+(idx+1):tab);
+  if(location.hash!==dest)history.replaceState(null,'',dest);
+ }
+ ['lab','plan','links'].forEach(s=>by(s).hidden=s!==tab);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
+ window.scrollTo(0,0)
+}
+const rect=(x,y,w,h,fill,r=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>';
+const label=(x,y,name,size=14,col='#c5e4cd')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+col+'">'+name+'</text>';
+const path=(d,c='#72b48d',w=3)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function point(x,y,k,n){
+ const doneHere=seen.has(k),active=chosen===k;
+ return '<g role="button" aria-label="Измерить '+k+' '+n+'" tabindex="0" class="pad" data-pad="'+k+'" transform="translate('+x+','+y+')"><circle r="27" fill="transparent"/><circle class="ring" r="19" stroke-width="2" stroke="'+(active?'#f4ffdf':doneHere?'#a1e5b8':'#f0c36c')+'" fill="'+(active?'#dcf6ac':doneHere?'#78cda4':'#f6ce83')+'"/>'+label(0,7,k,20,'#102a27')+'</g>'
+}
+function strip(){
+ const r=idx===0;
+ let s=label(300,35,r?'R1 и R2 соединены последовательно':'Один из трёх элементов оборван',17);
+ s+=path('M61 126H536V'+(r?192:155)+(r?'':'M536 181V198'),'#85caaa',6);
+ s+=path('M516 198H556M522 205H550M530 212H542M536 192V198','#bbd8cc',3)+label(536,233,'GND',15);
+ s+=label(62,83,'+5 В',18)+label(299,80,r?'Выход':'После F1',16)+label(534,81,r?'0 В':'После J1',16);
+ [179,418].forEach((x,i)=>{
+ s+=rect(x-50,105,100,42,'#c9d0c9',4)+rect(x-35,101,70,50,r?'#202827':i?'#404642':'#b6e5bb',5)+label(x,133,r?'102':i?'J1':'F1',20,r||i?'#f6f4dd':'#17382e')+label(x,176,r?'R'+(i+1)+' · 1 кОм':i?'Разъём':'Предохранитель',16)
+ });
+ if(!r)s+=rect(517,155,38,28,'#cad7d0')+rect(512,159,48,20,'#17282c')+label(536,174,'R3',16,'#fff6d4')+label(456,196,'Нагрузка',15);
+ return s+point(61,126,'A','вход')+point(299,126,'B','середина')+point(536,126,'C','выход');
+}
+function gpu(c){
+ let s=rect(15,13,570,216,'#165149',11)+rect(80,222,250,22,'#165149')+times(35,i=>rect(84+i*7,227,5,16,'#d5ac5a',1));
+ s+=times(6,i=>path('M48 '+(74+i*6)+'H120l23 23h33M224 '+(93+i*6)+'H279l27 27h218','#28695a',2));
+ s+=times(4,i=>path('M'+(183+i*9)+' 165v22l-39 39','#43846c',2));
+ s+=rect(143,68,107,106,'#0b2829',4)+rect(150,75,93,92,'#447a66',4)+rect(162,86,69,70,'#182d31',3)+label(197,127,'GPU',22,'#e0f1ea');
+ s+=times(3,i=>rect(117+i*57,28,47,29,'#122e2e')+rect(263,70+i*34,42,27,'#102e2e'))+rect(59,70,43,63,'#122e2e');
+ s+=label(78,53,'VRAM',14)+label(195,203,'Ядро',15)+label(412,207,'Фазы VRM',15);
+ s+=times(4,i=>{let x=346+40*i;return rect(x,96,28,25,'#132c2c')+rect(x,128,31,40,'#98a49b',3)+rect(x+2,130,27,35,'#617570')+label(x+15,153,'L'+(i+1),13,'#fffade')});
+ s+=rect(515,92,42,89,'#102a2c')+times(4,i=>rect(521,101+i*19,13,11,'#93875b',1)+rect(539,101+i*19,12,11,'#93875b',1));
+ s+=path('M534 92V49H490M456 49H418M337 49H361V96M290 194H323V150H346M79 134V188H119','#74a888',3);
+ s+=rect(450,32,52,34,'#0c2829',4)+label(476,54,'DC/DC',14,'#f5ffeb');
+ const xy={A:[534,49],B:[418,49],C:[337,49],D:[290,194],E:[79,188]};
+ c.rows.forEach(([k,n])=>{let [x,y]=xy[k];s+=point(x,y,k,n)+label(x,y+(k==='D'?-27:34),({A:'12 В',B:'5 В',C:'EN',D:'',E:'Память'})[k],15)});
+ return s;
+}
+function drawing(c){
+ return '<svg viewBox="0 0 600 255" role="group" aria-label="Точки измерения на учебной плате"><defs><pattern id="p" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#397367"/></pattern></defs>'+rect(0,0,600,255,'url(#p)')+(c.kind==='strip'?strip():gpu(c))+'</svg>';
+}
+function log(){
+ by('bench').innerHTML='<div class="logtitle">Журнал тестов • одинаковая нагрузка</div><div class="logs"><table><thead><tr><th>Параметр</th><th>Штатный</th><th>A</th><th>Б</th></tr></thead><tbody>'+[['Средний FPS',100,99,95],['Температура','78 °C','71 °C','67 °C'],['Сбои',0,0,1],['Мощность GPU','160 Вт','136 Вт','125 Вт']].map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table><div class="bars">'+['Штатный','Профиль A','Профиль Б'].map((n,i)=>'<div class="line"><b>'+n+'</b><span>'+[160,136,125][i]+' Вт</span></div><div class="bar"><i style="width:'+([160,136,125][i]/160*100)+'%"></i></div>').join('')+'</div><p class="mini">Меньшая мощность при близкой частоте кадров означает более высокую энергоэффективность. Сначала исключи варианты со сбоями.</p></div>'
+}
+
+function meter(){
+ const c=cases[idx];
+ if(c.kind==='log'){log();by('count').textContent='';return}
+ const r=c.rows.find(x=>x[0]===chosen),off=c.mode==='R';
+ by('bench').innerHTML='<div class="meter"><div><small>Чёрный щуп · GND</small><div class="reading" aria-live="polite">'+(r?r[0]+'  '+r[3]:'— — —')+'</div></div><div class="switch" aria-label="Режим мультиметра"><button data-mode="V" aria-pressed="'+(mode==='V')+'">V⎓</button><button data-mode="R" aria-pressed="'+(mode==='R')+'">Ω</button></div></div><div class="pcb">'+drawing(c)+'</div><div class="below"><div class="line"><span class="state '+(off?'':'on')+'">'+(off?'Питание отключено':'Питание включено')+'</span><span class="mini">'+(mode==='V'?'V⎓ · постоянное напряжение':'Ω · сопротивление')+'</span></div><p class="caption">Нажми на точку платы или строку таблицы, чтобы поставить красный щуп.</p><div class="data head"><span>Точка</span><span>Ожидание</span><span>Замер</span></div>'+c.rows.map(([k,n,ref,v])=>'<button class="data row '+(k===chosen?'sel':'')+'" data-key="'+k+'"><span><b>'+k+'</b> · '+n+'</span><span>'+ref+'</span><span>'+(seen.has(k)?v:'—')+'</span></button>').join('')+'</div>';
+ by('count').textContent=completed?'':('Замеры '+seen.size+' из '+c.rows.length)
+}
+function say(msg,type='soft'){by('comment').textContent=msg;by('comment').className='msg '+type}
+function start(i){
+ idx=i;seen.clear();chosen='';completed=false;mode='V';
+ const c=cases[idx];
+ by('topic').textContent='0'+(i+1)+' / '+c.topic;by('title').textContent=c.title;by('desc').textContent=c.desc;by('rule').textContent=c.rule;by('question').textContent=c.ask;
+ by('answers').innerHTML=c.answers.map((a,j)=>'<button class="pick" data-opt="'+j+'"><b>0'+(j+1)+'</b>'+a+'</button>').join('');
+ by('next').hidden=true;say('');progress();meter();page('lab')
+}
+function modeCheck(){
+ if(mode===cases[idx].mode)return true;
+ say(mode==='R'?'Остановись. Сопротивление нельзя измерять под напряжением. Для текущего опыта выбери V⎓.':'Плата обесточена. Чтобы измерить сопротивление, переключись на Ω.','wrong');return false
+}
+function probe(k){
+ if(completed||!modeCheck())return;
+ seen.add(k);chosen=k;meter();
+ const n=cases[idx].rows.length-seen.size;
+ say(n?'Осталось измерить '+n+' из '+cases[idx].rows.length+'.':'Все показания на месте. Выбери вывод, который подтверждают цифры.')
+}
+function answer(num){
+ if(completed)return;
+ let c=cases[idx];
+ if(c.rows&&(!modeCheck()||seen.size<c.rows.length)){
+ if(mode===c.mode)say('Сначала проверь все точки на плате. Нажми на букву или название строки.');return
+ }
+ const ok=num===c.right;
+ by('answers').querySelectorAll('button').forEach((btn,j)=>{btn.className='pick'+(num===j?(ok?' good':' wrong'):'');btn.disabled=ok});
+ say((ok?'Верно. ':'Попробуй ещё раз. ')+c.why[num],ok?'good':'wrong');
+ if(ok){
+  done.add(idx);completed=true;
+  try{localStorage.setItem(key,JSON.stringify([...done]))}catch(e){storage=false}
+  by('count').textContent='';by('next').textContent=idx<5?'Следующая задача →':(done.size===6?'К плану занятий →':'К нерешённой задаче →');by('next').hidden=false;progress();
+  by('bench').querySelectorAll('button').forEach(x=>x.disabled=true);
+  by('bench').querySelectorAll('[data-pad]').forEach(x=>x.setAttribute('tabindex','-1'))
+ }
+}
+by('again').onclick=()=>start(idx);
+by('next').onclick=()=>idx<5?start(idx+1):done.size===6?page('plan'):start(cases.findIndex((_,j)=>!done.has(j)));
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button,[data-pad]');if(!btn)return;
+ const a=btn.dataset;
+ if(a.tab){page(a.tab);if(a.jump)by(a.jump).scrollIntoView({block:'start'})}
+ if(a.id!=null)start(Number(a.id));
+ if(a.mode&&!completed){mode=a.mode;chosen='';meter();if(modeCheck())say('')}
+ if(a.pad||a.key)probe(a.pad||a.key);
+ if(a.opt!=null)answer(Number(a.opt))
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('[data-pad]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const k=e.target.dataset.pad;probe(k);document.querySelector('[data-pad="'+k+'"]').focus()}
+});
+const weeks=[
+ ['Ток, напряжение и сопротивление','GAW, уроки 1–3. В первой лабораторной Experimenters задай 5 В и 100 Ом. Посчитай ток, затем удвой сопротивление и проверь прогноз.','Поясни, почему при неизменном напряжении ток уменьшился вдвое.',0],
+ ['Мультиметр и поиск обрыва','Разбери уроки 4 и 8 на GAW. В тренажёре «Диполь» измерь батарейку, резистор и предохранитель. На SD-1117 открой плату и пройди четыре случая.','Объясни, где цепь теряет питание и каким измерением ты это докажешь.',1],
+ ['Компоненты и первая пайка','Пройди уроки 5–7 GAW. Собери последовательную цепь из двух батареек AA, резистора 330 Ом и красного светодиода. Анод светодиода направь к плюсу, катод к минусу. Отключи питание перед перестановкой деталей.','На учебной плате припаяй пять выводных резисторов. Осмотри соединения под увеличением и проверь, нет ли лишних перемычек.',null],
+ ['Поверхностный монтаж и питание','SMD — детали на поверхности платы. На тренировочном наборе попробуй типоразмер 1206, затем 0805. Посмотри Hi Dev! и статью о VRM.','Сними и установи пять деталей без оторванных площадок. На фото платы найди дроссели, силовые ключи и память.',2],
+ ['Диагностика видеокарты','Посмотри CORE и VIK-on. На фото одной платы обозначь вход 12 В, узел питания ядра, память и её питание. Сравни замеры только с такой же ревизией.','Объясни, почему сначала проверяют вход, а затем разрешение запуска. Реши задачи 4 и 5.',3],
+ ['Улучшения и контроль результата','Запиши температуру, частоту, мощность по возможности и FPS в одной игре на штатных настройках после прогрева. Меняй только один параметр за раз.','Сравни одинаковые тесты. При артефактах или сбоях верни штатный профиль. Если регулировки заблокированы, ограничься мониторингом.',5]
+];
+by('weeks').innerHTML=weeks.map(([title,task,ok,no],i)=>'<article class="week card"><div class="tag">Неделя 0'+(i+1)+'</div><h2>'+title+'</h2><p>'+task+'</p><p><b>Проверка.</b> '+ok+'</p><button class="try" '+(no!=null?'data-id="'+no+'">Открыть задачу '+(no+1):'data-tab="links" data-jump="cat-03">К урокам пайки')+' →</button></article>').join('');
+
+const catalogue=[
+['01 / Основы и книги',[
+['GAW · первый урок','https://gaw.ru/learn/electronics-basics/voltage-current-resistance/','Начни с разницы между током и напряжением. В конце есть задание.'],
+['GAW · все 8 уроков','https://gaw.ru/learn/electronics-basics/','Законы Ома и Кирхгофа, делитель, конденсатор, диод, транзистор и измерения.'],
+['Амперка · база знаний','https://wiki.amperka.ru/','В разделе «Теория» открой «Принципиальные схемы», затем «Делитель напряжения».'],
+['Ч. Платт · Электроника для начинающих','https://bhv.ru/product/elektronika-dlya-nachinayushhih-3-e-izd/','3-е издание на русском. Платная книга с опытами по сборке и отладке схем.'],
+['Платт · фрагмент от издательства, PDF','https://bhv.ru/wp-content/uploads/wpallimport/files/pdfki/view_2876_978-5-9775-1764-5.pdf','Ознакомительный фрагмент поможет оценить подачу до покупки.'],
+['Д. Бенда · Поиск неисправностей в электрических схемах','https://bhv.ru/product/poisk-neispravnostej-v-elektricheskih-shemah/','Платная книга о системной диагностике. Переходи к ней после первых опытов с мультиметром.']]],
+['02 / Тренажёры в браузере',[
+['Experimenters · закон Ома','https://experimenters.app/ru/labs/ohms-law/','Готовая схема на русском. Сравни расчётные 50 мА с показанием прибора при 5 В и 100 Ом.'],
+['Experimenters · делитель напряжения','https://experimenters.app/ru/labs/potential-divider/','Сравни выходное напряжение при подключённой и отключённой нагрузке.'],
+['Диполь · мультиметр','https://dipol.school/trenazhery/multimetr','На русском. Виртуальные гнёзда, щупы и выбор диапазона. Для старта выбирай только низковольтные задания.'],
+['SD-1117 · 3D-мастерская','https://sd-1117.ru/elektronnaya-masterskaya/masterskaya-3d/','На русском. Нажми «Плата», измерь A, B и C и найди неисправный участок в цепи 5 В.'],
+['Falstad · делитель','https://falstad.com/circuit/e-voltdivide.html','Демонстрация на английском. Сравни делители с двумя и четырьмя резисторами.'],
+['Falstad · полевой транзистор','https://falstad.com/circuit/e-nmosfet.html','На английском. Меняй напряжение затвора и следи за током через транзистор.'],
+['Fault Finder · поиск неисправностей','https://toolformula.com/learn/games-and-quizzes/fault-finding-game','На английском. Сравни показания в контрольных точках и определи деталь и тип неисправности.'],
+['DEADBOARD · виртуальный ремонт','https://tholtman1-del.github.io/deadboard/','Англоязычный симулятор с поддержкой WebGPU. Начни с задания First Light. Если браузер не поддерживает стенд, попробуй SD-1117.'],
+['Ohm & Token · пайка и ремонт платы','https://www.ohmandtoken.com/simulators/soldering-pcb-repair/','Английский интерфейс. Первое задание доступно в деморежиме. Движения и усилие при пайке всё равно придётся осваивать руками.']]],
+['03 / Видеоуроки на русском',[
+['Паяльник TV · электрический ток','https://www.youtube.com/watch?v=Wc_QtUzv_2k','Начни с первого выпуска серии «Электроника шаг за шагом».'],
+['Как пользоваться мультиметром','https://rutube.ru/video/a41d3a6de56e82d44582c7fc54929564/','01:25 — батарейка, 02:52 — сопротивление, 03:33 — прозвонка, 04:02 — диод. Пропусти работу с розеткой.'],
+['БХВ · первая пайка резистора','https://rutube.ru/video/44c48142adc111c2b0ba6861bf935cd0/?playlist=1180699','Короткий урок по пайке выводной детали. Начни на учебной плате.'],
+['БХВ · плейлист по пайке','https://rutube.ru/plst/1180699/','13 видео для учебного набора. Смотри по номерам уроков, начиная с резистора и светодиода.'],
+['Electronoff · как паять SMD','https://www.youtube.com/watch?v=xt6Q-EqAmWw','Переход от деталей с выводами к монтажу на поверхности платы.'],
+['Hi Dev! · понижающий преобразователь','https://rutube.ru/video/71496002eba44e4da46b492c2560eb0b/','Как из входного напряжения получают более низкое для питания компонентов компьютера.'],
+['CORE · диагностика видеокарт','https://www.youtube.com/watch?v=_xtXHi-nNek','На примере старой платы проследи порядок запуска её источников питания.'],
+['VIK-on · ремонт видеокарт, часть 1','https://rutube.ru/video/1e3a97eb272d596e699821690fc7acdf/','19:56 — первые замеры, 43:41 — PCIe, 50:59 — проверка памяти, 1:13:55 — чтение схем.'],
+['VIK-on · ремонт видеокарт, часть 2','https://www.youtube.com/watch?v=pVjPfBr99X8','Продолжение. Перед каждым измерением останавливай ролик и прогнозируй результат.'],
+['Как ремонтировать видеокарты · 18 видео','https://rutube.ru/plst/713125/','Сборник на Rutube. Начни с урока по диагностике, затем разбери систему питания видеокарты.'],
+['Hard Test · андервольтинг NVIDIA','https://rutube.ru/video/ed920daf57db1ff07c5bdad60ba6e7ca/','Посмотри принцип настройки кривой частоты и напряжения. Параметры зависят от экземпляра.'],
+['VIK-on · RTX 3070 с 16 ГБ','https://www.youtube.com/watch?v=14jzlR4yGCQ','Пример сложной замены микросхем памяти. Для наблюдения после основ. Совместимость зависит от конкретной платы.']]],
+['04 / Схемы, видеокарты и безопасная работа',[
+['Клуб DNS · как устроен VRM','https://club.dns-shop.ru/blog/t-102-materinskie-platyi/21337-kak-rabotaet-vrm-na-matplate-i-videokarte-ustroistvo-i-printsip/','Понижающий преобразователь, силовые транзисторы и дроссель.'],
+['VIK-on · видеокарта не запускается','https://vik-on.com/articles/videokarta-ne-zapuskaetsya-diagnostika','Порядок диагностики и примеры, где одинаковые симптомы ведут к разным выводам.'],
+['Repair Wiki · диагностика NVIDIA Turing','https://www.repair.wiki/w/Nvidia_Turing_%28RTX_2000%29_GPU_Diagnosing_Guide','Руководство для RTX 2000 на английском. Используй переводчик браузера. Поиск по схеме требует точной модели и ревизии платы.'],
+['Texas Instruments · пример документации','https://www.ti.com/product/TPS53015','На английском. В таблице Pin Functions найди EN и PG. Это пример контроллера, учебная плата условная.'],
+['i2HARD · андервольтинг NVIDIA','https://i2hard.ru/publications/32445/','На русском. Разберись, как сравнивать настройки и тестировать стабильность.'],
+['MSI · мониторинг и сброс настроек','https://www.msi.com/support/technical_details/VGA_MSI_Utility_AfterBurner','На английском. Для начала достаточно раздела Displaying Hardware Monitoring Data in Games.'],
+['Fluke · работа с мультиметром','https://www.fluke.com/en/learn/blog/maintenance-monitoring/how-to-use-a-multimeter-guide','На английском. Режимы измерения, гнёзда и меры предосторожности.'],
+['iFixit · безопасность при ремонте','https://www.ifixit.com/Info/Device_Safety','На английском. Отключение питания, остаточный заряд и защита при работе с устройствами.'],
+['HSE · вытяжка при пайке','https://www.hse.gov.uk/asthma/solderers.htm','На английском. Почему важно удалять пары флюса у места пайки.']]]
+];
+by('catalog').innerHTML=catalogue.map(([title,list])=>'<section class="card catalog" id="cat-'+title.slice(0,2)+'"><h2>'+title+'</h2>'+list.map(([txt,url,info])=>'<div class="resource"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+txt+'</a><span>'+info+'</span></div>').join('')+'</section>').join('');
+function openLesson(){
+ const hash=location.hash.slice(1);
+ start(/^task-[1-6]$/.test(hash)?Number(hash.slice(-1))-1:0);
+ if(hash==='plan'||hash==='links')page(hash)
+}
+window.addEventListener('hashchange',openLesson);
+openLesson();
+</script></body></html>
